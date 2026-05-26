@@ -1,295 +1,265 @@
 
+
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=DM+Sans:wght@400;500;600&display=swap');
   *{box-sizing:border-box;margin:0;padding:0}
-  .gov-wrap{font-family:'DM Sans',sans-serif;color:var(--color-text-primary);padding:0 0 2rem}
-  .gov-header{background:#1a3a6b;color:#fff;padding:0}
-  .gov-topbar{background:#0d2449;padding:6px 20px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#a8bcd8;letter-spacing:.03em}
-  .gov-topbar span{display:flex;align-items:center;gap:6px}
-  .gov-brand{padding:18px 20px 16px;display:flex;align-items:center;gap:16px}
-  .gov-emblem{width:52px;height:52px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .gov-emblem svg{width:36px;height:36px}
-  .gov-titles{flex:1}
-  .gov-titles h1{font-family:'Noto Serif',serif;font-size:20px;font-weight:600;color:#fff;line-height:1.2;margin-bottom:2px}
-  .gov-titles p{font-size:12px;color:#a8bcd8;letter-spacing:.04em}
-  .gov-divider{height:4px;background:linear-gradient(90deg,#f77f00,#ffd166,#f77f00)}
-  .gov-nav{background:#1e4d94;display:flex;gap:1px}
-  .gov-nav button{background:transparent;border:none;color:#c9d9f0;padding:10px 18px;font-size:12px;font-weight:500;cursor:pointer;letter-spacing:.03em;transition:background .15s;font-family:'DM Sans',sans-serif;border-radius:0;width:auto}
-  .gov-nav button.active,.gov-nav button:hover{background:#163778;color:#fff}
-  .gov-notice{background:#fef9e7;border-left:4px solid #f77f00;padding:10px 20px;font-size:12px;color:#7a4f00;display:flex;align-items:center;gap:8px;border-bottom:1px solid #fde68a}
-  .gov-body{padding:20px}
+  .gw{font-family:'DM Sans',sans-serif;color:var(--color-text-primary)}
+  .g-top{background:#0d2449;padding:5px 12px;display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#a8bcd8;letter-spacing:.03em}
+  .g-brand{background:#1a3a6b;padding:12px 14px;display:flex;align-items:center;gap:11px}
+  .g-emblem{width:42px;height:42px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .g-emblem svg{width:28px;height:28px}
+  .g-titles h1{font-family:'Noto Serif',serif;font-size:14px;font-weight:600;color:#fff;line-height:1.3;margin-bottom:1px}
+  .g-titles p{font-size:9.5px;color:#a8bcd8;letter-spacing:.03em;line-height:1.3}
+  .g-stripe{height:3px;background:linear-gradient(90deg,#f77f00,#ffd166,#f77f00)}
+  .g-nav{background:#1e4d94;display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .g-nav::-webkit-scrollbar{display:none}
+  .g-nav button{background:transparent;border:none;color:#c9d9f0;padding:10px 14px;font-size:11.5px;font-weight:500;cursor:pointer;letter-spacing:.02em;white-space:nowrap;font-family:'DM Sans',sans-serif;border-radius:0;flex-shrink:0;border-bottom:3px solid transparent;transition:all .15s}
+  .g-nav button.active{background:#163778;color:#fff;border-bottom-color:#f77f00}
+  .g-notice{background:#fef9e7;border-left:3px solid #f77f00;padding:8px 12px;font-size:11px;color:#7a4f00;display:flex;align-items:flex-start;gap:7px;border-bottom:1px solid #fde68a;line-height:1.5}
+  .stamp{display:inline-block;border:1.5px solid #f77f00;color:#f77f00;font-size:9px;font-weight:700;padding:1px 6px;letter-spacing:.08em;border-radius:2px;white-space:nowrap;margin-top:3px}
+  .g-body{padding:14px 14px 20px}
   .tab-panel{display:none}
   .tab-panel.active{display:block}
-  .section-title{font-family:'Noto Serif',serif;font-size:16px;font-weight:600;color:#1a3a6b;border-bottom:2px solid #1a3a6b;padding-bottom:8px;margin-bottom:18px;display:flex;align-items:center;gap:8px}
-  .form-table{width:100%;border-collapse:collapse;margin-bottom:18px}
-  .form-table tr td{padding:7px 0;vertical-align:middle}
-  .form-table tr td:first-child{font-size:13px;font-weight:500;color:var(--color-text-secondary);width:55%;padding-right:12px;line-height:1.4}
-  .form-table tr td:last-child{width:45%}
-  .gov-input{width:100%;border:1px solid #9ab;background:var(--color-background-primary);color:var(--color-text-primary);padding:8px 10px;font-size:14px;font-family:'DM Sans',sans-serif;border-radius:3px;outline:none}
-  .gov-input:focus{border-color:#1a3a6b;box-shadow:0 0 0 2px rgba(26,58,107,.15)}
-  .note-text{font-size:11px;color:var(--color-text-secondary);margin-top:3px;line-height:1.4;font-style:italic}
-  .btn-row{display:flex;gap:10px;margin-top:6px}
-  .gov-btn{background:#1a3a6b;color:#fff;border:none;padding:10px 24px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:.03em;border-radius:3px;transition:background .15s}
-  .gov-btn:hover{background:#0d2449}
-  .gov-btn.reset{background:transparent;color:#1a3a6b;border:1.5px solid #1a3a6b}
-  .gov-btn.reset:hover{background:#f0f4fb}
-  .result-panel{display:none;margin-top:18px;border:1px solid #c8d8f0;border-radius:4px;overflow:hidden}
-  .result-header{background:#1a3a6b;color:#fff;padding:9px 14px;font-size:12px;font-weight:600;letter-spacing:.05em;display:flex;align-items:center;gap:6px}
-  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#c8d8f0}
-  .result-cell{background:var(--color-background-primary);padding:12px 14px}
-  .result-cell.full{grid-column:1/-1}
-  .result-label{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-  .result-value{font-size:22px;font-weight:600;color:#1a3a6b;font-family:'Noto Serif',serif}
-  .result-sub{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
-  .result-note{background:#f0f4fb;padding:9px 14px;font-size:11px;color:#1a3a6b;border-top:1px solid #c8d8f0;line-height:1.5}
-  .result-na{font-size:13px;color:var(--color-text-secondary);font-style:italic}
-  .footer-bar{background:#0d2449;color:#7a95bc;text-align:center;padding:12px;font-size:11px;margin-top:24px;letter-spacing:.03em}
-  .stamp{display:inline-block;border:2px solid #f77f00;color:#f77f00;font-size:10px;font-weight:700;padding:2px 8px;letter-spacing:.1em;border-radius:2px;vertical-align:middle;margin-left:8px}
-  hr.gov{border:none;border-top:1px solid var(--color-border-tertiary);margin:16px 0}
+  .sec-title{font-family:'Noto Serif',serif;font-size:14px;font-weight:600;color:#1a3a6b;border-bottom:2px solid #1a3a6b;padding-bottom:7px;margin-bottom:14px;display:flex;align-items:center;gap:7px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:4px;line-height:1.3}
+  .note-text{font-size:10.5px;color:var(--color-text-secondary);margin-top:2px;font-style:italic;line-height:1.4}
+  .g-input{width:100%;border:1px solid #9ab;background:var(--color-background-primary);color:var(--color-text-primary);padding:9px 11px;font-size:15px;font-family:'DM Sans',sans-serif;border-radius:3px;outline:none;-webkit-appearance:none}
+  .g-input:focus{border-color:#1a3a6b;box-shadow:0 0 0 2px rgba(26,58,107,.15)}
+  .divider{border:none;border-top:1px solid var(--color-border-tertiary);margin:10px 0}
+  .btn-row{display:flex;gap:8px;margin-top:14px}
+  .g-btn{flex:1;background:#1a3a6b;color:#fff;border:none;padding:11px 10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:.02em;border-radius:3px;transition:background .15s}
+  .g-btn:active{background:#0d2449}
+  .g-btn.reset{flex:0 0 72px;background:transparent;color:#1a3a6b;border:1.5px solid #1a3a6b}
+  .g-btn.reset:active{background:#f0f4fb}
+  .res-panel{display:none;margin-top:14px;border:1px solid #c8d8f0;border-radius:4px;overflow:hidden}
+  .res-head{background:#1a3a6b;color:#fff;padding:8px 12px;font-size:11px;font-weight:600;letter-spacing:.05em;display:flex;align-items:center;gap:5px}
+  .res-item{padding:11px 12px;border-bottom:1px solid #e4edf8}
+  .res-item:last-child{border-bottom:none}
+  .res-label{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+  .res-value{font-size:22px;font-weight:600;color:#1a3a6b;font-family:'Noto Serif',serif;line-height:1.2}
+  .res-sub{font-size:10.5px;color:var(--color-text-secondary);margin-top:2px}
+  .res-na{font-size:12px;color:var(--color-text-secondary);font-style:italic;padding:4px 0}
+  .res-note{background:#f0f4fb;padding:8px 12px;font-size:10.5px;color:#1a3a6b;line-height:1.5}
+  .big-result{text-align:center;padding:18px 12px}
+  .big-result .res-value{font-size:38px}
+  .g-footer{background:#0d2449;color:#7a95bc;text-align:center;padding:10px 14px;font-size:10px;line-height:1.6;letter-spacing:.02em}
 </style>
 
-<div class="gov-wrap">
-  <div class="gov-header">
-    <div class="gov-topbar">
-      <span><i class="ti ti-map-pin" style="font-size:12px" aria-hidden="true"></i> Kerala, India</span>
-      <span>Government of Kerala — Official Portal</span>
+<div class="gw">
+  <div class="g-top">
+    <span><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i> Kerala, India</span>
+    <span>Government of Kerala</span>
+  </div>
+
+  <div class="g-brand">
+    <div class="g-emblem" aria-hidden="true">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="18" r="16" stroke="#1a3a6b" stroke-width="1.5" fill="#f0f4fb"/>
+        <path d="M18 6 C14 10 10 14 10 20 C10 26 13 30 18 31 C23 30 26 26 26 20 C26 14 22 10 18 6Z" fill="#1a3a6b" opacity=".15"/>
+        <path d="M18 8 L18 28" stroke="#1a3a6b" stroke-width="1" stroke-dasharray="2 2"/>
+        <circle cx="18" cy="18" r="3.5" fill="#f77f00"/>
+        <path d="M18 8 L20 13 L18 12 L16 13Z" fill="#f77f00"/>
+        <ellipse cx="10" cy="20" rx="4" ry="3" fill="#1a3a6b" opacity=".18"/>
+        <ellipse cx="26" cy="20" rx="4" ry="3" fill="#1a3a6b" opacity=".18"/>
+      </svg>
     </div>
-    <div class="gov-brand">
-      <div class="gov-emblem" aria-hidden="true">
-        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="18" cy="18" r="16" stroke="#1a3a6b" stroke-width="1.5" fill="#f0f4fb"/>
-          <path d="M18 6 C14 10 10 14 10 20 C10 26 13 30 18 31 C23 30 26 26 26 20 C26 14 22 10 18 6Z" fill="#1a3a6b" opacity=".15"/>
-          <path d="M18 8 L18 28" stroke="#1a3a6b" stroke-width="1" stroke-dasharray="2 2"/>
-          <circle cx="18" cy="18" r="3.5" fill="#f77f00"/>
-          <path d="M18 8 L20 13 L18 12 L16 13Z" fill="#f77f00"/>
-          <ellipse cx="10" cy="20" rx="4" ry="3" fill="#1a3a6b" opacity=".18"/>
-          <ellipse cx="26" cy="20" rx="4" ry="3" fill="#1a3a6b" opacity=".18"/>
-        </svg>
-      </div>
-      <div class="gov-titles">
-        <h1>LBS Centre for Science &amp; Technology</h1>
-        <p>KERALA NURSING &amp; PARAMEDICAL ENTRANCE — INDEX MARK CALCULATOR</p>
-      </div>
-    </div>
-    <div class="gov-divider"></div>
-    <div class="gov-nav" role="tablist">
-      <button class="active" onclick="showTab('lbs',this)" role="tab">LBS Index Mark</button>
-      <button onclick="showTab('perc',this)" role="tab">Plus Two Percentage</button>
-      <button onclick="showTab('std',this)" role="tab">Subject Standardiser</button>
+    <div class="g-titles">
+      <h1>LBS Centre for Science &amp; Technology</h1>
+      <p>KERALA NURSING &amp; PARAMEDICAL ENTRANCE</p>
+      <p>INDEX MARK CALCULATOR</p>
     </div>
   </div>
 
-  <div class="gov-notice" role="note">
-    <i class="ti ti-info-circle" style="font-size:15px;flex-shrink:0" aria-hidden="true"></i>
-    This tool is for estimation only. Verify all marks and eligibility criteria from your official prospectus.
-    <span class="stamp">UNOFFICIAL</span>
+  <div class="g-stripe"></div>
+
+  <div class="g-nav" role="tablist">
+    <button class="active" onclick="showTab('lbs',this)" role="tab">LBS Index Mark</button>
+    <button onclick="showTab('perc',this)" role="tab">Plus Two %</button>
+    <button onclick="showTab('std',this)" role="tab">Standardiser</button>
   </div>
 
-  <div class="gov-body">
+  <div class="g-notice">
+    <i class="ti ti-info-circle" style="font-size:14px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i>
+    <div>For estimation only. Verify marks &amp; eligibility from your official prospectus. <span class="stamp">UNOFFICIAL</span></div>
+  </div>
 
-    <!-- TAB 1: LBS Index -->
+  <div class="g-body">
+
     <div id="tab-lbs" class="tab-panel active">
-      <div class="section-title">
-        <i class="ti ti-calculator" style="font-size:18px" aria-hidden="true"></i>
+      <div class="sec-title">
+        <i class="ti ti-calculator" style="font-size:16px" aria-hidden="true"></i>
         LBS Index Mark Calculator
       </div>
 
-      <table class="form-table">
-        <tr>
-          <td>
-            Maximum Marks per Subject
-            <div class="note-text">Usually 120 (DHSE) or 100 (CBSE/ICSE)</div>
-          </td>
-          <td><input class="gov-input" type="number" id="maxMarks" value="120" min="1"></td>
-        </tr>
-        <tr><td><hr class="gov" style="border-color:#c8d8f0"></td><td><hr class="gov" style="border-color:#c8d8f0"></td></tr>
-        <tr>
-          <td>Physics</td>
-          <td><input class="gov-input" type="number" id="phy" placeholder="Enter mark"></td>
-        </tr>
-        <tr>
-          <td>Chemistry</td>
-          <td><input class="gov-input" type="number" id="chem" placeholder="Enter mark"></td>
-        </tr>
-        <tr>
-          <td>Biology</td>
-          <td><input class="gov-input" type="number" id="bio" placeholder="Enter mark"></td>
-        </tr>
-        <tr>
-          <td>
-            Mathematics / Computer Science
-            <div class="note-text">Only for B.Sc. SLP (Rank List 2) without Biology</div>
-          </td>
-          <td><input class="gov-input" type="number" id="alt" placeholder="Optional"></td>
-        </tr>
-        <tr>
-          <td>English</td>
-          <td><input class="gov-input" type="number" id="eng" placeholder="Enter mark"></td>
-        </tr>
-      </table>
-
-      <div class="btn-row">
-        <button class="gov-btn" onclick="calculateIndex()"><i class="ti ti-calculator" style="font-size:14px;vertical-align:-2px;margin-right:5px" aria-hidden="true"></i>Calculate Index</button>
-        <button class="gov-btn reset" onclick="resetLBS()">Clear</button>
+      <div class="field">
+        <label>Maximum Marks per Subject <span class="note-text" style="display:inline">(Usually 120 for DHSE, 100 for CBSE)</span></label>
+        <input class="g-input" type="number" id="maxMarks" value="120" min="1" inputmode="numeric">
+      </div>
+      <hr class="divider">
+      <div class="field">
+        <label>Physics</label>
+        <input class="g-input" type="number" id="phy" placeholder="Enter mark" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label>Chemistry</label>
+        <input class="g-input" type="number" id="chem" placeholder="Enter mark" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label>Biology</label>
+        <input class="g-input" type="number" id="bio" placeholder="Enter mark" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label>Mathematics / Computer Science
+          <div class="note-text">Optional — only for B.Sc. SLP (Rank List 2) without Biology</div>
+        </label>
+        <input class="g-input" type="number" id="alt" placeholder="Optional" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label>English</label>
+        <input class="g-input" type="number" id="eng" placeholder="Enter mark" inputmode="numeric">
       </div>
 
-      <div id="lbsResults" class="result-panel">
-        <div class="result-header"><i class="ti ti-report-analytics" style="font-size:14px" aria-hidden="true"></i> CALCULATED INDEX MARKS</div>
-        <div class="result-grid">
-          <div class="result-cell">
-            <div class="result-label">Rank List 1 — Nursing / Paramedical</div>
-            <div class="result-value" id="rank1v">—</div>
-            <div class="result-sub">Physics + Chemistry + Biology (out of 300)</div>
-          </div>
-          <div class="result-cell">
-            <div class="result-label">Rank List 2 — B.Sc. SLP</div>
-            <div class="result-value" id="rank2v">—</div>
-            <div class="result-sub">Phy + Chem + (Bio or Maths) (out of 300)</div>
-          </div>
-          <div class="result-cell full">
-            <div class="result-label">Rank List 3 — (out of 400)</div>
-            <div class="result-value" id="rank3v">—</div>
-            <div class="result-sub">Physics + Chemistry + Biology + English</div>
-          </div>
+      <div class="btn-row">
+        <button class="g-btn" onclick="calculateIndex()">
+          <i class="ti ti-calculator" style="font-size:13px;vertical-align:-1px;margin-right:5px" aria-hidden="true"></i>Calculate Index
+        </button>
+        <button class="g-btn reset" onclick="resetLBS()">Clear</button>
+      </div>
+
+      <div id="lbsResults" class="res-panel">
+        <div class="res-head"><i class="ti ti-report-analytics" style="font-size:13px" aria-hidden="true"></i> CALCULATED INDEX MARKS</div>
+        <div class="res-item">
+          <div class="res-label">Rank List 1 — Nursing / Paramedical</div>
+          <div id="rank1v" class="res-value">—</div>
+          <div class="res-sub">Physics + Chemistry + Biology (out of 300)</div>
         </div>
-        <div class="result-note">All subject marks are standardised to a base of 100 before summation. Marks above maximum or below zero are invalid.</div>
+        <div class="res-item">
+          <div class="res-label">Rank List 2 — B.Sc. SLP</div>
+          <div id="rank2v" class="res-value">—</div>
+          <div class="res-sub">Phy + Chem + (Bio or Maths) (out of 300)</div>
+        </div>
+        <div class="res-item">
+          <div class="res-label">Rank List 3 — Extended Index</div>
+          <div id="rank3v" class="res-value">—</div>
+          <div class="res-sub">Physics + Chemistry + Biology + English (out of 400)</div>
+        </div>
+        <div class="res-note">All marks standardised to base 100 before summation.</div>
       </div>
     </div>
 
-    <!-- TAB 2: Percentage -->
     <div id="tab-perc" class="tab-panel">
-      <div class="section-title">
-        <i class="ti ti-school" style="font-size:18px" aria-hidden="true"></i>
-        Higher Secondary Percentage Calculator
+      <div class="sec-title">
+        <i class="ti ti-school" style="font-size:16px" aria-hidden="true"></i>
+        Plus Two Percentage
       </div>
-      <table class="form-table">
-        <tr>
-          <td>
-            Total Marks Obtained
-            <div class="note-text">Sum of all subjects across Plus One and Plus Two</div>
-          </td>
-          <td><input class="gov-input" type="number" id="totalObtained" placeholder="e.g. 1050"></td>
-        </tr>
-        <tr>
-          <td>
-            Total Maximum Marks
-            <div class="note-text">Kerala DHSE: 1200 (combined Plus One + Plus Two)</div>
-          </td>
-          <td><input class="gov-input" type="number" id="totalMax" value="1200" min="1"></td>
-        </tr>
-      </table>
+
+      <div class="field">
+        <label>Total Marks Obtained
+          <div class="note-text">Sum of all subjects across Plus One and Plus Two</div>
+        </label>
+        <input class="g-input" type="number" id="totalObtained" placeholder="e.g. 1050" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label>Total Maximum Marks
+          <div class="note-text">Kerala DHSE: 1200 (combined Plus One + Plus Two)</div>
+        </label>
+        <input class="g-input" type="number" id="totalMax" value="1200" min="1" inputmode="numeric">
+      </div>
+
       <div class="btn-row">
-        <button class="gov-btn" onclick="calculatePercentage()"><i class="ti ti-percentage" style="font-size:14px;vertical-align:-2px;margin-right:5px" aria-hidden="true"></i>Calculate Percentage</button>
-        <button class="gov-btn reset" onclick="document.getElementById('totalObtained').value='';document.getElementById('percResults').style.display='none'">Clear</button>
+        <button class="g-btn" onclick="calculatePercentage()">
+          <i class="ti ti-percentage" style="font-size:13px;vertical-align:-1px;margin-right:5px" aria-hidden="true"></i>Calculate
+        </button>
+        <button class="g-btn reset" onclick="document.getElementById('totalObtained').value='';document.getElementById('percResults').style.display='none'">Clear</button>
       </div>
-      <div id="percResults" class="result-panel">
-        <div class="result-header"><i class="ti ti-report-analytics" style="font-size:14px" aria-hidden="true"></i> RESULT</div>
-        <div class="result-grid">
-          <div class="result-cell full" style="text-align:center;padding:20px">
-            <div class="result-label" style="text-align:center;margin-bottom:6px">Overall Percentage</div>
-            <div class="result-value" id="percOut" style="font-size:36px">—</div>
-          </div>
+
+      <div id="percResults" class="res-panel">
+        <div class="res-head"><i class="ti ti-report-analytics" style="font-size:13px" aria-hidden="true"></i> RESULT</div>
+        <div class="big-result">
+          <div class="res-label" style="text-align:center;margin-bottom:6px">Overall Percentage</div>
+          <div class="res-value" id="percOut">—</div>
         </div>
-        <div class="result-note">Percentage = (Marks Obtained ÷ Maximum Marks) × 100</div>
+        <div class="res-note">Percentage = (Marks Obtained ÷ Maximum Marks) × 100</div>
       </div>
     </div>
 
-    <!-- TAB 3: Standardiser -->
     <div id="tab-std" class="tab-panel">
-      <div class="section-title">
-        <i class="ti ti-ruler" style="font-size:18px" aria-hidden="true"></i>
-        Single Subject Mark Standardiser
+      <div class="sec-title">
+        <i class="ti ti-ruler" style="font-size:16px" aria-hidden="true"></i>
+        Subject Standardiser
       </div>
-      <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:16px;line-height:1.6">Convert any subject mark from its native scale to the LBS standard score out of 100. This is used internally by the Index Mark formula.</p>
-      <table class="form-table">
-        <tr>
-          <td>Mark Obtained</td>
-          <td><input class="gov-input" type="number" id="singleObtained" placeholder="e.g. 55"></td>
-        </tr>
-        <tr>
-          <td>Maximum Marks for this Subject</td>
-          <td><input class="gov-input" type="number" id="singleMax" placeholder="e.g. 60"></td>
-        </tr>
-      </table>
+      <p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:14px;line-height:1.6">Convert any subject mark to the LBS standard score out of 100.</p>
+
+      <div class="field">
+        <label>Mark Obtained</label>
+        <input class="g-input" type="number" id="singleObtained" placeholder="e.g. 55" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label>Maximum Marks for this Subject</label>
+        <input class="g-input" type="number" id="singleMax" placeholder="e.g. 60" inputmode="numeric">
+      </div>
+
       <div class="btn-row">
-        <button class="gov-btn" onclick="calculateStandard()"><i class="ti ti-arrows-exchange" style="font-size:14px;vertical-align:-2px;margin-right:5px" aria-hidden="true"></i>Standardise</button>
-        <button class="gov-btn reset" onclick="document.getElementById('singleObtained').value='';document.getElementById('singleMax').value='';document.getElementById('stdResults').style.display='none'">Clear</button>
+        <button class="g-btn" onclick="calculateStandard()">
+          <i class="ti ti-arrows-exchange" style="font-size:13px;vertical-align:-1px;margin-right:5px" aria-hidden="true"></i>Standardise
+        </button>
+        <button class="g-btn reset" onclick="document.getElementById('singleObtained').value='';document.getElementById('singleMax').value='';document.getElementById('stdResults').style.display='none'">Clear</button>
       </div>
-      <div id="stdResults" class="result-panel">
-        <div class="result-header"><i class="ti ti-report-analytics" style="font-size:14px" aria-hidden="true"></i> RESULT</div>
-        <div class="result-grid">
-          <div class="result-cell full" style="text-align:center;padding:20px">
-            <div class="result-label" style="text-align:center;margin-bottom:6px">Standardised Score (out of 100)</div>
-            <div class="result-value" id="stdOut" style="font-size:36px">—</div>
-          </div>
+
+      <div id="stdResults" class="res-panel">
+        <div class="res-head"><i class="ti ti-report-analytics" style="font-size:13px" aria-hidden="true"></i> RESULT</div>
+        <div class="big-result">
+          <div class="res-label" style="text-align:center;margin-bottom:6px">Standardised Score (out of 100)</div>
+          <div class="res-value" id="stdOut">—</div>
         </div>
-        <div class="result-note">Formula: (Mark Obtained ÷ Maximum Mark) × 100</div>
+        <div class="res-note">Formula: (Mark Obtained ÷ Maximum Mark) × 100</div>
       </div>
     </div>
 
   </div>
 
-  <div class="footer-bar">
-    LBS Centre for Science &amp; Technology, Thiruvananthapuram, Kerala &nbsp;|&nbsp; For official allotment, visit lbscentre.kerala.gov.in
+  <div class="g-footer">
+    LBS Centre for Science &amp; Technology<br>
+    Thiruvananthapuram, Kerala &nbsp;|&nbsp; lbscentre.kerala.gov.in
   </div>
 </div>
 
 <script>
 function showTab(name, btn) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.gov-nav button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.g-nav button').forEach(b => b.classList.remove('active'));
   document.getElementById('tab-' + name).classList.add('active');
   btn.classList.add('active');
 }
 
-function norm(mark, max) {
-  if (mark === '' || isNaN(mark)) return null;
-  return (parseFloat(mark) / parseFloat(max)) * 100;
-}
-
-function fmt(val, outOf) {
-  return val !== null ? val.toFixed(2) + ' / ' + outOf : null;
+function norm(val, max) {
+  if (val === '' || isNaN(val)) return null;
+  return (parseFloat(val) / parseFloat(max)) * 100;
 }
 
 function calculateIndex() {
   const max = parseFloat(document.getElementById('maxMarks').value);
-  if (!max || max <= 0) { alert('Please enter a valid maximum mark.'); return; }
+  if (!max || max <= 0) { alert('Enter a valid maximum mark.'); return; }
   const phy = norm(document.getElementById('phy').value, max);
   const chem = norm(document.getElementById('chem').value, max);
   const bio = norm(document.getElementById('bio').value, max);
   const alt = norm(document.getElementById('alt').value, max);
   const eng = norm(document.getElementById('eng').value, max);
 
-  const r1el = document.getElementById('rank1v');
-  const r2el = document.getElementById('rank2v');
-  const r3el = document.getElementById('rank3v');
-
-  if (phy !== null && chem !== null && bio !== null) {
-    r1el.innerHTML = (phy + chem + bio).toFixed(2) + '<span style="font-size:14px;font-weight:400;color:var(--color-text-secondary)"> / 300</span>';
-    r1el.classList.remove('result-na');
-  } else {
-    r1el.className = 'result-value result-na';
-    r1el.textContent = 'Physics, Chemistry & Biology required';
-  }
-
-  if (phy !== null && chem !== null) {
-    const third = bio !== null ? bio : alt;
-    if (third !== null) {
-      r2el.innerHTML = (phy + chem + third).toFixed(2) + '<span style="font-size:14px;font-weight:400;color:var(--color-text-secondary)"> / 300</span>';
-      r2el.classList.remove('result-na');
+  function set(id, val, denom) {
+    const el = document.getElementById(id);
+    if (val !== null) {
+      el.innerHTML = val.toFixed(2) + '<span style="font-size:13px;font-weight:400;color:var(--color-text-secondary)"> / ' + denom + '</span>';
     } else {
-      r2el.className = 'result-value result-na'; r2el.textContent = 'Need Biology or Maths mark';
+      el.innerHTML = '<span class="res-na">Required marks not entered</span>';
     }
-  } else {
-    r2el.className = 'result-value result-na'; r2el.textContent = 'Physics & Chemistry required';
   }
 
-  if (phy !== null && chem !== null && bio !== null && eng !== null) {
-    r3el.innerHTML = (phy + chem + bio + eng).toFixed(2) + '<span style="font-size:14px;font-weight:400;color:var(--color-text-secondary)"> / 400</span>';
-    r3el.classList.remove('result-na');
-  } else {
-    r3el.className = 'result-value result-na'; r3el.textContent = 'Physics, Chemistry, Biology & English required';
-  }
+  set('rank1v', (phy !== null && chem !== null && bio !== null) ? phy + chem + bio : null, 300);
+  const third = bio !== null ? bio : alt;
+  set('rank2v', (phy !== null && chem !== null && third !== null) ? phy + chem + third : null, 300);
+  set('rank3v', (phy !== null && chem !== null && bio !== null && eng !== null) ? phy + chem + bio + eng : null, 400);
 
   document.getElementById('lbsResults').style.display = 'block';
 }
@@ -302,7 +272,7 @@ function resetLBS() {
 function calculatePercentage() {
   const obt = parseFloat(document.getElementById('totalObtained').value);
   const max = parseFloat(document.getElementById('totalMax').value);
-  if (!max || max <= 0 || isNaN(obt)) { alert('Please enter valid total marks.'); return; }
+  if (!max || max <= 0 || isNaN(obt)) { alert('Enter valid total marks.'); return; }
   document.getElementById('percOut').innerHTML = (obt/max*100).toFixed(2) + '<span style="font-size:20px;font-weight:400">%</span>';
   document.getElementById('percResults').style.display = 'block';
 }
@@ -310,7 +280,7 @@ function calculatePercentage() {
 function calculateStandard() {
   const obt = parseFloat(document.getElementById('singleObtained').value);
   const max = parseFloat(document.getElementById('singleMax').value);
-  if (!max || max <= 0 || isNaN(obt)) { alert('Please enter valid marks.'); return; }
+  if (!max || max <= 0 || isNaN(obt)) { alert('Enter valid marks.'); return; }
   document.getElementById('stdOut').innerHTML = (obt/max*100).toFixed(2) + '<span style="font-size:18px;font-weight:400"> / 100</span>';
   document.getElementById('stdResults').style.display = 'block';
 }
