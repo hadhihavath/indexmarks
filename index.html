@@ -1,134 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>LBS Index Calculator — Career Helps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    :root {
+      --navy: #0d2144;
+      --navy-mid: #132a56;
+      --navy-light: #1a3468;
+      --gold: #c9a84c;
+      --gold-light: #e2c97e;
+      --gold-pale: #f5e9c4;
+      --gold-dim: rgba(201,168,76,0.15);
+      --text-white: #ffffff;
+      --text-muted: #8fa3c8;
+      --text-gold: #c9a84c;
+      --border: rgba(201,168,76,0.25);
+      --input-bg: rgba(255,255,255,0.04);
+      --input-border: rgba(201,168,76,0.3);
+      --card-bg: rgba(255,255,255,0.03);
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=DM+Sans:wght@400;500;600&display=swap');
-  *{box-sizing:border-box;margin:0;padding:0}
-  .gw{font-family:'DM Sans',sans-serif;color:var(--color-text-primary)}
-  .g-top{background:#0d2449;padding:5px 12px;display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#a8bcd8;letter-spacing:.03em}
-  .g-brand{background:#1a3a6b;padding:12px 14px;display:flex;align-items:center;gap:11px}
-  .g-emblem{width:42px;height:42px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .g-emblem svg{width:28px;height:28px}
-  .g-titles h1{font-family:'Noto Serif',serif;font-size:14px;font-weight:600;color:#fff;line-height:1.3;margin-bottom:1px}
-  .g-titles p{font-size:9.5px;color:#a8bcd8;letter-spacing:.03em;line-height:1.3}
-  .g-stripe{height:3px;background:linear-gradient(90deg,#f77f00,#ffd166,#f77f00)}
-  .g-nav{background:#1e4d94;display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .g-nav::-webkit-scrollbar{display:none}
-  .g-nav button{background:transparent;border:none;color:#c9d9f0;padding:10px 14px;font-size:11.5px;font-weight:500;cursor:pointer;letter-spacing:.02em;white-space:nowrap;font-family:'DM Sans',sans-serif;border-radius:0;flex-shrink:0;border-bottom:3px solid transparent;transition:all .15s}
-  .g-nav button.active{background:#163778;color:#fff;border-bottom-color:#f77f00}
-  .g-notice{background:#fef9e7;border-left:3px solid #f77f00;padding:8px 12px;font-size:11px;color:#7a4f00;display:flex;align-items:flex-start;gap:7px;border-bottom:1px solid #fde68a;line-height:1.5}
-  .stamp{display:inline-block;border:1.5px solid #f77f00;color:#f77f00;font-size:9px;font-weight:700;padding:1px 6px;letter-spacing:.08em;border-radius:2px;white-space:nowrap;margin-top:3px}
-  .g-body{padding:14px 14px 20px}
-  .tab-panel{display:none}
-  .tab-panel.active{display:block}
-  .sec-title{font-family:'Noto Serif',serif;font-size:14px;font-weight:600;color:#1a3a6b;border-bottom:2px solid #1a3a6b;padding-bottom:7px;margin-bottom:14px;display:flex;align-items:center;gap:7px}
-  .field{margin-bottom:12px}
-  .field label{display:block;font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:4px;line-height:1.3}
-  .note-text{font-size:10.5px;color:var(--color-text-secondary);margin-top:2px;font-style:italic;line-height:1.4}
-  .g-input{width:100%;border:1px solid #9ab;background:var(--color-background-primary);color:var(--color-text-primary);padding:9px 11px;font-size:15px;font-family:'DM Sans',sans-serif;border-radius:3px;outline:none;-webkit-appearance:none}
-  .g-input:focus{border-color:#1a3a6b;box-shadow:0 0 0 2px rgba(26,58,107,.15)}
-  .divider{border:none;border-top:1px solid var(--color-border-tertiary);margin:10px 0}
-  .btn-row{display:flex;gap:8px;margin-top:14px}
-  .g-btn{flex:1;background:#1a3a6b;color:#fff;border:none;padding:11px 10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:.02em;border-radius:3px;transition:background .15s}
-  .g-btn:active{background:#0d2449}
-  .g-btn.reset{flex:0 0 72px;background:transparent;color:#1a3a6b;border:1.5px solid #1a3a6b}
-  .g-btn.reset:active{background:#f0f4fb}
-  .res-panel{display:none;margin-top:14px;border:1px solid #c8d8f0;border-radius:4px;overflow:hidden}
-  .res-head{background:#1a3a6b;color:#fff;padding:8px 12px;font-size:11px;font-weight:600;letter-spacing:.05em;display:flex;align-items:center;gap:5px}
-  .res-item{padding:11px 12px;border-bottom:1px solid #e4edf8}
-  .res-item:last-child{border-bottom:none}
-  .res-label{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
-  .res-value{font-size:22px;font-weight:600;color:#1a3a6b;font-family:'Noto Serif',serif;line-height:1.2}
-  .res-sub{font-size:10.5px;color:var(--color-text-secondary);margin-top:2px}
-  .res-na{font-size:12px;color:var(--color-text-secondary);font-style:italic;padding:4px 0}
-  .res-note{background:#f0f4fb;padding:8px 12px;font-size:10.5px;color:#1a3a6b;line-height:1.5}
-  .big-result{text-align:center;padding:18px 12px}
-  .big-result .res-value{font-size:38px}
-  .g-footer{background:#0d2449;color:#7a95bc;text-align:center;padding:10px 14px;font-size:10px;line-height:1.6;letter-spacing:.02em}
-</style>
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--navy);
+      color: var(--text-white);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-<div class="gw">
-  <div class="g-top">
-    <span><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i> Kerala, India</span>
-    <span>Government of Kerala</span>
-  </div>
+    /* Decorative background pattern */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,168,76,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 100% 80%, rgba(201,168,76,0.06) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
 
-  <div class="g-brand">
-    <div class="g-emblem" aria-hidden="true">
-      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="18" cy="18" r="16" stroke="#1a3a6b" stroke-width="1.5" fill="#f0f4fb"/>
-        <path d="M18 6 C14 10 10 14 10 20 C10 26 13 30 18 31 C23 30 26 26 26 20 C26 14 22 10 18 6Z" fill="#1a3a6b" opacity=".15"/>
-        <path d="M18 8 L18 28" stroke="#1a3a6b" stroke-width="1" stroke-dasharray="2 2"/>
-        <circle cx="18" cy="18" r="3.5" fill="#f77f00"/>
-        <path d="M18 8 L20 13 L18 12 L16 13Z" fill="#f77f00"/>
-        <ellipse cx="10" cy="20" rx="4" ry="3" fill="#1a3a6b" opacity=".18"/>
-        <ellipse cx="26" cy="20" rx="4" ry="3" fill="#1a3a6b" opacity=".18"/>
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      padding: 28px 24px 22px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* Logo mark — SVG recreation of Career Helps logo shape */
+    .logo-mark {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      position: relative;
+    }
+
+    .logo-mark svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 4px 16px rgba(201,168,76,0.35));
+    }
+
+    .brand-name {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 60%, #a87c30 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 2px;
+    }
+
+    .brand-tagline {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .tool-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-white);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: inline-block;
+      background: var(--gold-dim);
+    }
+
+    /* ── DISCLAIMER BADGE ── */
+    .disclaimer {
+      margin: 16px 20px 0;
+      padding: 10px 14px;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius-sm);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .disclaimer i { color: var(--gold); font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+    .disclaimer p { font-size: 11px; color: var(--text-muted); line-height: 1.6; }
+    .disclaimer .badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 1px 7px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+
+    /* ── TABS ── */
+    .tab-bar {
+      display: flex;
+      margin: 18px 20px 0;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px;
+      gap: 2px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Raleway', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 9px 6px;
+      cursor: pointer;
+      border-radius: 7px;
+      transition: all 0.22s ease;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+
+    /* ── BODY ── */
+    .body { padding: 20px 20px 28px; flex: 1; }
+
+    .tab-panel { display: none; animation: fadeUp 0.25s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section title */
+    .sec-title {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-title i { font-size: 15px; color: var(--gold); }
+
+    /* ── FIELDS ── */
+    .field { margin-bottom: 14px; }
+
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .field .note {
+      font-size: 10px;
+      color: rgba(143,163,200,0.7);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      margin-top: 3px;
+      font-style: italic;
+    }
+
+    .g-input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-white);
+      padding: 11px 14px;
+      font-size: 15px;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      outline: none;
+      -webkit-appearance: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .g-input::placeholder { color: rgba(255,255,255,0.2); }
+
+    .g-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 6px 0 14px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .g-btn {
+      flex: 1;
+      background: linear-gradient(135deg, var(--gold) 0%, #a87c30 100%);
+      color: var(--navy);
+      border: none;
+      padding: 13px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: 'Raleway', sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(201,168,76,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .g-btn:active { transform: scale(0.98); opacity: 0.9; }
+
+    .g-btn.reset {
+      flex: 0 0 76px;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      box-shadow: none;
+      font-size: 12px;
+    }
+
+    .g-btn.reset:active { background: rgba(255,255,255,0.04); }
+
+    /* ── RESULTS ── */
+    .res-panel {
+      display: none;
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      animation: fadeUp 0.3s ease;
+    }
+
+    .res-head {
+      background: linear-gradient(90deg, var(--navy-light), var(--navy-mid));
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .res-head span {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+    }
+
+    .res-head i { color: var(--gold); font-size: 14px; }
+
+    .res-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+      background: var(--card-bg);
+    }
+
+    .res-item:last-of-type { border-bottom: none; }
+
+    .res-label {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .res-value {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+
+    .res-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .res-na {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .res-note {
+      background: rgba(201,168,76,0.06);
+      padding: 10px 16px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .big-result {
+      text-align: center;
+      padding: 24px 16px 16px;
+    }
+
+    .big-result .res-value { font-size: 42px; }
+
+    /* ── FOOTER ── */
+    .footer {
+      padding: 16px 20px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      line-height: 1.8;
+    }
+
+    .footer a { color: var(--gold); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 400px) {
+      .header { padding: 22px 16px 18px; }
+      .body { padding: 16px 16px 24px; }
+      .tab-bar { margin: 14px 14px 0; }
+      .tab-btn { font-size: 10.5px; padding: 8px 4px; }
+      .brand-name { font-size: 17px; }
+      .tool-title { font-size: 11px; }
+      .disclaimer { margin: 12px 14px 0; }
+    }
+
+    @media (min-width: 481px) {
+      .wrapper { box-shadow: 0 0 60px rgba(0,0,0,0.6); }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-mark">
+      <!-- Career Helps logo: hexagon house + C letter + graduation cap, gold on navy -->
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldGrad" x1="20" y1="10" x2="80" y2="90" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#e2c97e"/>
+            <stop offset="55%" stop-color="#c9a84c"/>
+            <stop offset="100%" stop-color="#a07228"/>
+          </linearGradient>
+        </defs>
+        <!-- Hexagonal house outline -->
+        <path d="M50 5 L88 26 L88 68 L50 89 L12 68 L12 26 Z" stroke="url(#goldGrad)" stroke-width="3.5" fill="none"/>
+        <!-- Inner C-letter shape -->
+        <path d="M60 35 C60 35 38 32 35 50 C32 68 55 68 60 65" stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <!-- Graduation cap on top -->
+        <rect x="39" y="16" width="22" height="4" rx="1" fill="url(#goldGrad)"/>
+        <path d="M50 10 L66 18 L50 26 L34 18 Z" fill="url(#goldGrad)"/>
+        <!-- Tassel -->
+        <line x1="66" y1="18" x2="66" y2="26" stroke="url(#goldGrad)" stroke-width="2"/>
+        <circle cx="66" cy="27" r="2" fill="url(#goldGrad)"/>
       </svg>
     </div>
-    <div class="g-titles">
-      <h1>LBS Centre for Science &amp; Technology</h1>
-      <p>KERALA NURSING &amp; PARAMEDICAL ENTRANCE</p>
-      <p>INDEX MARK CALCULATOR</p>
+    <div class="brand-name">CAREER HELPS</div>
+    <div class="brand-tagline">Happy to Mould Your Future</div>
+    <div class="tool-title">
+      <i class="ti ti-calculator" style="font-size:12px; vertical-align:-1px; margin-right:5px;"></i>
+      LBS Index Mark Calculator
     </div>
   </div>
 
-  <div class="g-stripe"></div>
-
-  <div class="g-nav" role="tablist">
-    <button class="active" onclick="showTab('lbs',this)" role="tab">LBS Index Mark</button>
-    <button onclick="showTab('perc',this)" role="tab">Plus Two %</button>
-    <button onclick="showTab('std',this)" role="tab">Standardiser</button>
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <i class="ti ti-info-circle"></i>
+    <p>For estimation only. Verify marks &amp; eligibility from the official LBS prospectus. <span class="badge">UNOFFICIAL</span></p>
   </div>
 
-  <div class="g-notice">
-    <i class="ti ti-info-circle" style="font-size:14px;flex-shrink:0;margin-top:1px" aria-hidden="true"></i>
-    <div>For estimation only. Verify marks &amp; eligibility from your official prospectus. <span class="stamp">UNOFFICIAL</span></div>
+  <!-- TABS -->
+  <div class="tab-bar" role="tablist">
+    <button class="tab-btn active" onclick="showTab('lbs',this)" role="tab">LBS Index</button>
+    <button class="tab-btn" onclick="showTab('perc',this)" role="tab">Plus Two %</button>
+    <button class="tab-btn" onclick="showTab('std',this)" role="tab">Standardiser</button>
   </div>
 
-  <div class="g-body">
+  <!-- BODY -->
+  <div class="body">
 
+    <!-- TAB 1: LBS Index -->
     <div id="tab-lbs" class="tab-panel active">
       <div class="sec-title">
-        <i class="ti ti-calculator" style="font-size:16px" aria-hidden="true"></i>
-        LBS Index Mark Calculator
+        <i class="ti ti-calculator"></i> LBS Index Mark
       </div>
 
       <div class="field">
-        <label>Maximum Marks per Subject <span class="note-text" style="display:inline">(Usually 120 for DHSE, 100 for CBSE)</span></label>
-        <input class="g-input" type="number" id="maxMarks" value="120" min="1" inputmode="numeric">
+        <label>Maximum Marks per Subject</label>
+        <input class="g-input" type="number" id="maxMarks" value="120" min="1" inputmode="numeric" placeholder="120">
+        <div class="note">Usually 120 for DHSE Kerala, 100 for CBSE</div>
       </div>
+
       <hr class="divider">
+
       <div class="field">
         <label>Physics</label>
-        <input class="g-input" type="number" id="phy" placeholder="Enter mark" inputmode="numeric">
+        <input class="g-input" type="number" id="phy" placeholder="Enter marks" inputmode="numeric">
       </div>
       <div class="field">
         <label>Chemistry</label>
-        <input class="g-input" type="number" id="chem" placeholder="Enter mark" inputmode="numeric">
+        <input class="g-input" type="number" id="chem" placeholder="Enter marks" inputmode="numeric">
       </div>
       <div class="field">
         <label>Biology</label>
-        <input class="g-input" type="number" id="bio" placeholder="Enter mark" inputmode="numeric">
+        <input class="g-input" type="number" id="bio" placeholder="Enter marks" inputmode="numeric">
       </div>
       <div class="field">
-        <label>Mathematics / Computer Science
-          <div class="note-text">Optional — only for B.Sc. SLP (Rank List 2) without Biology</div>
-        </label>
+        <label>Mathematics / Computer Science</label>
         <input class="g-input" type="number" id="alt" placeholder="Optional" inputmode="numeric">
+        <div class="note">Only for B.Sc. SLP (Rank List 2) without Biology</div>
       </div>
       <div class="field">
         <label>English</label>
-        <input class="g-input" type="number" id="eng" placeholder="Enter mark" inputmode="numeric">
+        <input class="g-input" type="number" id="eng" placeholder="Enter marks" inputmode="numeric">
       </div>
 
       <div class="btn-row">
         <button class="g-btn" onclick="calculateIndex()">
-          <i class="ti ti-calculator" style="font-size:13px;vertical-align:-1px;margin-right:5px" aria-hidden="true"></i>Calculate Index
+          <i class="ti ti-calculator" style="font-size:14px;"></i> Calculate Index
         </button>
         <button class="g-btn reset" onclick="resetLBS()">Clear</button>
       </div>
 
       <div id="lbsResults" class="res-panel">
-        <div class="res-head"><i class="ti ti-report-analytics" style="font-size:13px" aria-hidden="true"></i> CALCULATED INDEX MARKS</div>
+        <div class="res-head">
+          <i class="ti ti-award"></i>
+          <span>Calculated Index Marks</span>
+        </div>
         <div class="res-item">
           <div class="res-label">Rank List 1 — Nursing / Paramedical</div>
           <div id="rank1v" class="res-value">—</div>
@@ -148,48 +535,49 @@
       </div>
     </div>
 
+    <!-- TAB 2: Percentage -->
     <div id="tab-perc" class="tab-panel">
       <div class="sec-title">
-        <i class="ti ti-school" style="font-size:16px" aria-hidden="true"></i>
-        Plus Two Percentage
+        <i class="ti ti-school"></i> Plus Two Percentage
       </div>
 
       <div class="field">
-        <label>Total Marks Obtained
-          <div class="note-text">Sum of all subjects across Plus One and Plus Two</div>
-        </label>
+        <label>Total Marks Obtained</label>
         <input class="g-input" type="number" id="totalObtained" placeholder="e.g. 1050" inputmode="numeric">
+        <div class="note">Sum of all subjects across Plus One and Plus Two</div>
       </div>
       <div class="field">
-        <label>Total Maximum Marks
-          <div class="note-text">Kerala DHSE: 1200 (combined Plus One + Plus Two)</div>
-        </label>
+        <label>Total Maximum Marks</label>
         <input class="g-input" type="number" id="totalMax" value="1200" min="1" inputmode="numeric">
+        <div class="note">Kerala DHSE: 1200 (combined Plus One + Plus Two)</div>
       </div>
 
       <div class="btn-row">
         <button class="g-btn" onclick="calculatePercentage()">
-          <i class="ti ti-percentage" style="font-size:13px;vertical-align:-1px;margin-right:5px" aria-hidden="true"></i>Calculate
+          <i class="ti ti-percentage" style="font-size:14px;"></i> Calculate
         </button>
         <button class="g-btn reset" onclick="document.getElementById('totalObtained').value='';document.getElementById('percResults').style.display='none'">Clear</button>
       </div>
 
       <div id="percResults" class="res-panel">
-        <div class="res-head"><i class="ti ti-report-analytics" style="font-size:13px" aria-hidden="true"></i> RESULT</div>
+        <div class="res-head">
+          <i class="ti ti-award"></i>
+          <span>Result</span>
+        </div>
         <div class="big-result">
-          <div class="res-label" style="text-align:center;margin-bottom:6px">Overall Percentage</div>
+          <div class="res-label" style="text-align:center; margin-bottom:8px;">Overall Percentage</div>
           <div class="res-value" id="percOut">—</div>
         </div>
-        <div class="res-note">Percentage = (Marks Obtained ÷ Maximum Marks) × 100</div>
+        <div class="res-note">Formula: (Marks Obtained ÷ Maximum Marks) × 100</div>
       </div>
     </div>
 
+    <!-- TAB 3: Standardiser -->
     <div id="tab-std" class="tab-panel">
       <div class="sec-title">
-        <i class="ti ti-ruler" style="font-size:16px" aria-hidden="true"></i>
-        Subject Standardiser
+        <i class="ti ti-ruler"></i> Subject Standardiser
       </div>
-      <p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:14px;line-height:1.6">Convert any subject mark to the LBS standard score out of 100.</p>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:18px; line-height:1.7;">Convert any subject mark to the LBS standard score out of 100.</p>
 
       <div class="field">
         <label>Mark Obtained</label>
@@ -202,86 +590,96 @@
 
       <div class="btn-row">
         <button class="g-btn" onclick="calculateStandard()">
-          <i class="ti ti-arrows-exchange" style="font-size:13px;vertical-align:-1px;margin-right:5px" aria-hidden="true"></i>Standardise
+          <i class="ti ti-arrows-exchange" style="font-size:14px;"></i> Standardise
         </button>
         <button class="g-btn reset" onclick="document.getElementById('singleObtained').value='';document.getElementById('singleMax').value='';document.getElementById('stdResults').style.display='none'">Clear</button>
       </div>
 
       <div id="stdResults" class="res-panel">
-        <div class="res-head"><i class="ti ti-report-analytics" style="font-size:13px" aria-hidden="true"></i> RESULT</div>
+        <div class="res-head">
+          <i class="ti ti-award"></i>
+          <span>Result</span>
+        </div>
         <div class="big-result">
-          <div class="res-label" style="text-align:center;margin-bottom:6px">Standardised Score (out of 100)</div>
+          <div class="res-label" style="text-align:center; margin-bottom:8px;">Standardised Score (out of 100)</div>
           <div class="res-value" id="stdOut">—</div>
         </div>
         <div class="res-note">Formula: (Mark Obtained ÷ Maximum Mark) × 100</div>
       </div>
     </div>
 
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <strong style="color:var(--gold); font-family:'Cinzel',serif; letter-spacing:0.1em;">CAREER HELPS</strong><br>
+    Kerala, India &nbsp;·&nbsp; Happy to Mould Your Future
   </div>
 
-  <div class="g-footer">
-    LBS Centre for Science &amp; Technology<br>
-    Thiruvananthapuram, Kerala &nbsp;|&nbsp; lbscentre.kerala.gov.in
-  </div>
-</div>
+</div><!-- /wrapper -->
 
 <script>
-function showTab(name, btn) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.g-nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + name).classList.add('active');
-  btn.classList.add('active');
-}
+  function showTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
 
-function norm(val, max) {
-  if (val === '' || isNaN(val)) return null;
-  return (parseFloat(val) / parseFloat(max)) * 100;
-}
+  function norm(val, max) {
+    if (val === '' || isNaN(val)) return null;
+    return (parseFloat(val) / parseFloat(max)) * 100;
+  }
 
-function calculateIndex() {
-  const max = parseFloat(document.getElementById('maxMarks').value);
-  if (!max || max <= 0) { alert('Enter a valid maximum mark.'); return; }
-  const phy = norm(document.getElementById('phy').value, max);
-  const chem = norm(document.getElementById('chem').value, max);
-  const bio = norm(document.getElementById('bio').value, max);
-  const alt = norm(document.getElementById('alt').value, max);
-  const eng = norm(document.getElementById('eng').value, max);
-
-  function set(id, val, denom) {
+  function setResult(id, val, denom) {
     const el = document.getElementById(id);
     if (val !== null) {
-      el.innerHTML = val.toFixed(2) + '<span style="font-size:13px;font-weight:400;color:var(--color-text-secondary)"> / ' + denom + '</span>';
+      el.innerHTML = val.toFixed(2) +
+        '<span style="font-size:14px; font-weight:400; color:var(--text-muted);"> / ' + denom + '</span>';
     } else {
       el.innerHTML = '<span class="res-na">Required marks not entered</span>';
     }
   }
 
-  set('rank1v', (phy !== null && chem !== null && bio !== null) ? phy + chem + bio : null, 300);
-  const third = bio !== null ? bio : alt;
-  set('rank2v', (phy !== null && chem !== null && third !== null) ? phy + chem + third : null, 300);
-  set('rank3v', (phy !== null && chem !== null && bio !== null && eng !== null) ? phy + chem + bio + eng : null, 400);
+  function calculateIndex() {
+    const max = parseFloat(document.getElementById('maxMarks').value);
+    if (!max || max <= 0) { alert('Enter a valid maximum mark.'); return; }
+    const phy  = norm(document.getElementById('phy').value, max);
+    const chem = norm(document.getElementById('chem').value, max);
+    const bio  = norm(document.getElementById('bio').value, max);
+    const alt  = norm(document.getElementById('alt').value, max);
+    const eng  = norm(document.getElementById('eng').value, max);
 
-  document.getElementById('lbsResults').style.display = 'block';
-}
+    setResult('rank1v', (phy !== null && chem !== null && bio !== null) ? phy + chem + bio : null, 300);
+    const third = bio !== null ? bio : alt;
+    setResult('rank2v', (phy !== null && chem !== null && third !== null) ? phy + chem + third : null, 300);
+    setResult('rank3v', (phy !== null && chem !== null && bio !== null && eng !== null) ? phy + chem + bio + eng : null, 400);
 
-function resetLBS() {
-  ['phy','chem','bio','alt','eng'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('lbsResults').style.display = 'none';
-}
+    document.getElementById('lbsResults').style.display = 'block';
+  }
 
-function calculatePercentage() {
-  const obt = parseFloat(document.getElementById('totalObtained').value);
-  const max = parseFloat(document.getElementById('totalMax').value);
-  if (!max || max <= 0 || isNaN(obt)) { alert('Enter valid total marks.'); return; }
-  document.getElementById('percOut').innerHTML = (obt/max*100).toFixed(2) + '<span style="font-size:20px;font-weight:400">%</span>';
-  document.getElementById('percResults').style.display = 'block';
-}
+  function resetLBS() {
+    ['phy','chem','bio','alt','eng'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('lbsResults').style.display = 'none';
+  }
 
-function calculateStandard() {
-  const obt = parseFloat(document.getElementById('singleObtained').value);
-  const max = parseFloat(document.getElementById('singleMax').value);
-  if (!max || max <= 0 || isNaN(obt)) { alert('Enter valid marks.'); return; }
-  document.getElementById('stdOut').innerHTML = (obt/max*100).toFixed(2) + '<span style="font-size:18px;font-weight:400"> / 100</span>';
-  document.getElementById('stdResults').style.display = 'block';
-}
+  function calculatePercentage() {
+    const obt = parseFloat(document.getElementById('totalObtained').value);
+    const max = parseFloat(document.getElementById('totalMax').value);
+    if (!max || max <= 0 || isNaN(obt)) { alert('Enter valid total marks.'); return; }
+    document.getElementById('percOut').innerHTML = (obt / max * 100).toFixed(2) +
+      '<span style="font-size:22px; font-weight:400;">%</span>';
+    document.getElementById('percResults').style.display = 'block';
+  }
+
+  function calculateStandard() {
+    const obt = parseFloat(document.getElementById('singleObtained').value);
+    const max = parseFloat(document.getElementById('singleMax').value);
+    if (!max || max <= 0 || isNaN(obt)) { alert('Enter valid marks.'); return; }
+    document.getElementById('stdOut').innerHTML = (obt / max * 100).toFixed(2) +
+      '<span style="font-size:20px; font-weight:400;"> / 100</span>';
+    document.getElementById('stdResults').style.display = 'block';
+  }
 </script>
+</body>
+</html>
